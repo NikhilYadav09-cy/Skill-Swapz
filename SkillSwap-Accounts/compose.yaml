@@ -1,0 +1,34 @@
+name: skillswap-accounts
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: skillswap
+      MYSQL_USER: skillswap
+      MYSQL_PASSWORD: ${SKILLSWAP_DB_PASSWORD:?Run bash start.sh first}
+      MYSQL_ROOT_PASSWORD: ${SKILLSWAP_ROOT_PASSWORD:?Run bash start.sh first}
+    volumes:
+      - student_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 5s
+      timeout: 4s
+      retries: 36
+      start_period: 20s
+  app:
+    image: eclipse-temurin:21-jre
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      DB_URL: "jdbc:mysql://mysql:3306/skillswap?sslMode=REQUIRED&connectionTimeZone=UTC"
+      DB_USER: skillswap
+      DB_PASSWORD: ${SKILLSWAP_DB_PASSWORD:?Run bash start.sh first}
+      SKILLSWAP_BIND: "0.0.0.0"
+    ports:
+      - "127.0.0.1:${SKILLSWAP_PORT:-8080}:8080"
+    volumes:
+      - ./SkillSwap.jar:/opt/skillswap/SkillSwap.jar:ro
+    command: ["java", "-jar", "/opt/skillswap/SkillSwap.jar"]
+volumes:
+  student_data:
