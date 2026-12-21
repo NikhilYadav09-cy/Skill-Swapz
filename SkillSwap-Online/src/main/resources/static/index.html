@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Connect with other students, exchange your skills and plan peer learning sessions.">
+  <title>Explore skills · SkillSwap</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/DMSans_700Bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="auth.css">
+  <script defer src="icons.js"></script>
+  <script defer src="skills.js"></script>
+  <script defer src="auth.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body class="guest">
+  <header>
+    <div class="container header-inner">
+      <a class="brand" href="#explore" data-do="home"><img src="assets/mark.svg" alt="" width="41" height="41">SkillSwap</a>
+      <nav aria-label="Main"></nav>
+      <div class="tools"></div>
+    </div>
+  </header>
+  <main id="main" class="container"></main>
+  <footer class="container">
+    <span>SkillSwap <span class="dot">·</span> Student accounts</span>
+    <div><button data-do="help">How it works</button><a href="/api/matches?teach=Java&amp;learn=Video%20Editing" target="_blank" rel="noopener">Try the matching API</a></div>
+  </footer>
+  <dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript>Turn on JavaScript to browse SkillSwap.</noscript>
+</body>
+</html>
