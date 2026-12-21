@@ -1,0 +1,13 @@
+.env
+.env.*
+.git
+.idea
+target
+data
+*.log
+*.jar
+setup-mysql.sql
+compose.yaml
+start.sh
+share-online.sh
+*.md
